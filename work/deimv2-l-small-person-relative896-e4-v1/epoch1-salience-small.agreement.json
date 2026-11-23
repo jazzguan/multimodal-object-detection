@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "val": 0.5378972768308244,
+    "A": 0.5431321840429594,
+    "B": 0.5362508715801625,
+    "coverage": "small@50=1147/1318 small@75=717/1318",
+    "small75": 717
+  },
+  "candidate": {
+    "val": 0.5421545452143052,
+    "A": 0.545937154143492,
+    "B": 0.5428332601718758,
+    "coverage": "small@50=1160/1318 small@75=718/1318",
+    "small75": 718
+  },
+  "matches_baseline_predictions": false,
+  "query": "work\\codetr-swint3x-896-e8-v1\\epoch8.val.json",
+  "roi": "work\\codetr-swint3x-896-e8-v1\\epoch8-roi.val.json",
+  "passed": true,
+  "deim_native": "work\\deimv2-l-small-person-relative896-e4-v1\\epoch1.native.val.json",
+  "small_supplement": "work\\salience-convnextl-896-e4-v1\\epoch1.val.json",
+  "predictions": "work\\deimv2-l-small-person-relative896-e4-v1\\epoch1-salience-small.agreement.val.json"
+}

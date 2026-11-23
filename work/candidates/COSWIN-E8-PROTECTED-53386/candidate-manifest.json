@@ -1,0 +1,43 @@
+{
+  "candidate": "COSWIN-E8-PROTECTED-53386",
+  "status": "official_best_recorded",
+  "validation": {
+    "val": 0.5338631157553434,
+    "A": 0.5405745280809058,
+    "B": 0.5307921630263146,
+    "coverage": "small@50=1147/1318 small@75=715/1318",
+    "small75": 715,
+    "passed": true
+  },
+  "validation_mode": "co_large_protected_novel_small",
+  "reference": {
+    "val": 0.5280642414004443,
+    "A": 0.5335044312537268,
+    "B": 0.5252107328123473,
+    "coverage": "small@50=1144/1318 small@75=706/1318",
+    "small75": 706
+  },
+  "validation_predictions": "work\\codetr-swint3x-896-e8-v1\\epoch8-large-coverage-bound.fusion.co_large_protected_novel_small.val.json",
+  "validation_report": "work/codetr-swint3x-896-e8-v1/epoch8-large-coverage-bound.fusion.json",
+  "checkpoint": "work\\codetr-swint3x-896-e8-v1\\run\\epoch_8.pth",
+  "test_log": "work/codetr-swint3x-896-e8-v1/epoch8-test1000.log",
+  "archive": {
+    "path": "work/candidates/COSWIN-E8-PROTECTED-53386/results.zip",
+    "sha256": "0D1E238F4F70041D7EFCA291DB9EDB87FD35D48C96EB026C62C17824ABE987CE",
+    "bytes": 2230040
+  },
+  "review": {
+    "source_sha256": "3D774C2E543010D2E055FE267F9FC764DE86101076BC17BCC5CA2CF94FE9EEA8",
+    "path": "work/review/COSWIN-E8-PROTECTED-53386",
+    "notebook_sha256": "1B5E672E9023C9391141B9F61B9A3F9D01BDD4565866986E6E05FBC628A0B6E8"
+  },
+  "submission": {
+    "submitted_at": "2026-11-23 04:16",
+    "created_at": "2026-11-23 04:16:00",
+    "version": "COSWIN-E8-53386",
+    "official_score": 0.552,
+    "status": "提交成功",
+    "rank": "6/42",
+    "submission_count": 27
+  }
+}

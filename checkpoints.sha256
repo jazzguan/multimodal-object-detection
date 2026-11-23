@@ -1,0 +1,12 @@
+85e1266b123031d534bb60cc9f2f31c9f2f0b8ae6ed032bc563fd10bf834288d  work/runs/rgbdt-s-960-v1/weights/best.pt
+384325bea8ab4d9fe04f2330bdbc714dd492a97a9f305abbf549a0ff0e31ece6  work/runs/rgbdt-yolo26s-960-v1/weights/best.pt
+c94b128e0458c919a54ceddbfa7e8c16b69fdb83f507e55d5848c060a7039f2c  work/runs/rgbdt-faster-rcnn-768-pilot/weights/best.pt
+419ed842a3bac03d48cc1f126ca1b688a3ea21d8deb966534ee68da6611978eb  work/checkpoints/cloud-p2-960-v1-best84.pt
+050c2a1cd8b3c9b19285bcff1dd61273c9d182748fd6f2209c32801665ecacee  work/checkpoints/cloud-yolo26m-960-v1-best.pt
+f305f06ece43a238ea79ca50c45847d4d6de00173b336debdb2cc5131376eac5  work/deimv2-l-896-e8-goal-v2/run/checkpoint0007.pth
+e176005ddb64ccc93bcbca72e0daabef48a4678de564c581c28e58bd979c9ed9  work/runs/local-yolo11m-960-goal-v1/weights/best.pt
+f595d00aa136dee4e095170ae9ca8c01b00bc34eac21deaec62e485307184711  work/runs/local-26l-960-ft-v1/weights/best.pt
+7efe59ad20368fc0394e69ab309083df0921275577ea4771fae3da0326483744  work/codetr-swint3x-896-e8-v1/run/epoch_8.pth
+9b0a8428558d7e6a9155f2cc9218d50d2a30925857a40f9ac6e9ed00b88579f4  work/deimv2-l-small-person-relative896-e4-v1/run/checkpoint0000.pth
+b0d4322574e2272fa7f9341e76534fede41e18355a1f9826535f6359f9aea983  work/salience-convnextl-preflight/salience_detr_convnext_l_800_1333_coco_1x.pth
+61486c473ba04cd178f6bd802fd8d30c0460e7aad42b6b29e2d641b169f4d359  work/salience-convnextl-896-e4-v1/epoch1.pth

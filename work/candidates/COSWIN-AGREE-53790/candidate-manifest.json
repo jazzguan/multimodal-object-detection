@@ -1,0 +1,42 @@
+{
+  "candidate": "COSWIN-AGREE-53790",
+  "status": "official_best_recorded",
+  "validation": {
+    "val": 0.5378972768308244,
+    "A": 0.5431321840429594,
+    "B": 0.5362508715801625,
+    "coverage": "small@50=1147/1318 small@75=717/1318",
+    "small75": 717
+  },
+  "validation_mode": "roi_consensus",
+  "reference": {
+    "val": 0.5338631157553434,
+    "A": 0.5405745280809058,
+    "B": 0.5307921630263146,
+    "coverage": "small@50=1147/1318 small@75=715/1318",
+    "small75": 715
+  },
+  "validation_predictions": "work\\codetr-swint3x-896-e8-v1\\epoch8-roi-consensus.val.json",
+  "validation_report": "work/codetr-swint3x-896-e8-v1/epoch8-roi-consensus.json",
+  "test_log": "work/candidates/COSWIN-AGREE-53790/test1000.log",
+  "archive": {
+    "path": "work/candidates/COSWIN-AGREE-53790/results.zip",
+    "sha256": "20AAE5BA570047951A6FBF9FC04AF9AC36B5626CB8766521269944C4C39C43A0",
+    "bytes": 2233132
+  },
+  "review": {
+    "path": "work/review/COSWIN-AGREE-53790",
+    "notebook_sha256": "25EE6307BE86AF8DFCD0324DB2EFFF417166E5E8A8B9079BC9F269B77694C345",
+    "source_sha256": "1BE979D38E1037614AF10569C600A8CF617A8879FFCEFDAC6BC472E195603183"
+  },
+  "submission": {
+    "status": "提交成功",
+    "version_id": 2253640,
+    "official_score": 0.555,
+    "rank": "5/42",
+    "created_at": "2026-11-23 04:45:06",
+    "submitted_at": "2026-11-23 04:46",
+    "version": "COSWIN-AGREE-53790",
+    "submission_count": 28
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "EdgeCrafter": {
+    "source": "vendored local source included under work/external/EdgeCrafter",
+    "commit": null
+  },
+  "Co-DETR": {
+    "commit": "26653521e47157fdd819e764b4bb949057ea9f3b",
+    "url": "https://github.com/Sense-X/Co-DETR.git"
+  },
+  "Salience-DETR": {
+    "commit": "6262e05db14157084e7d4b39a1be9b647e9ef9ff",
+    "url": "https://github.com/xiuqhou/Salience-DETR.git"
+  },
+  "DEIMv2": {
+    "source": "vendored local source included under work/external/DEIMv2",
+    "commit": null
+  }
+}

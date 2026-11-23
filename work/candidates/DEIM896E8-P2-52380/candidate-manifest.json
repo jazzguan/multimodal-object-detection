@@ -1,0 +1,111 @@
+{
+  "candidate": "DEIM896E8-P2-52380",
+  "status": "official_best_recorded",
+  "created_at": "2026-11-22T14:32:32+08:00",
+  "reference": {
+    "name": "RGBDT-26L-P2-51965",
+    "val": 0.5196520915426824,
+    "A": 0.5139484808434194,
+    "B": 0.5213126732314377,
+    "small50": 1125,
+    "small75": 668,
+    "small_total": 1318
+  },
+  "validation": {
+    "val": 0.5237959079736901,
+    "A": 0.5179547442548621,
+    "B": 0.5233048809248683,
+    "small50": 1125,
+    "small75": 672,
+    "small_total": 1318,
+    "val_delta": 0.0041438164310077,
+    "A_delta": 0.0040062634114427,
+    "B_delta": 0.0019922076934306,
+    "small75_delta": 4,
+    "all_gates_passed": true,
+    "prediction_file": "D:\\NN\\work\\deimv2-l-896-e8-goal-v2-epoch8.val.json"
+  },
+  "recipe": {
+    "base": "Exact locked reference recipe in AI冲分自动化规则.md section 6.1",
+    "single_change": "Replace the native ECDet-S P2 medium/large predictions with DEIMv2-L 896 eight-epoch checkpoint0007; retain native P2 small boxes and every other member and parameter.",
+    "detail_model": "rtdetr-detail-640-goal-v1 epoch1, small-swap only",
+    "outer_members": 7,
+    "outer_iou": 0.75,
+    "small_area": 0.0025,
+    "native_iou": 0.75,
+    "weight_or_threshold_tuning": false
+  },
+  "training": {
+    "config": "D:\\NN\\work\\deimv2-l-896-e8-goal-v2\\config.yml",
+    "config_sha256": "1283FD17C55EEC48AC9B940804A84D17939A7F988E4BEEE6A903438CEB796ABB",
+    "checkpoint": "D:\\NN\\work\\deimv2-l-896-e8-goal-v2\\run\\checkpoint0007.pth",
+    "checkpoint_sha256": "F305F06ECE43A238EA79CA50C45847D4D6DE00173B336DEBDB2CC5131376EAC5",
+    "native_mAP": 0.462982076127255,
+    "native_AP75": 0.48663513196954483,
+    "native_smallAP": 0.21770244570284406,
+    "epochs": 8,
+    "batch_size": 2,
+    "seed": 456,
+    "interruption": "Initial background task stopped during epoch 3 without traceback; resumed from verified last_epoch=1. All eight completed epochs and final checkpoints were verified."
+  },
+  "other_model_hashes": {
+    "detail_epoch1_sha256": "16E26D2F83605FDE018E0C6F1B3035DAFF9F7CFDA0361C192CDFDFC8BBAF94F0",
+    "official_11m_sha256": "E176005DDB64CCC93BCBCA72E0DAABEF48A4678DE564C581C28E58BD979C9ED9",
+    "yolo26l_sha256": "F595D00AA136DEE4E095170AE9CA8C01B00BC34EAC21DEAEC62E485307184711"
+  },
+  "test1000": {
+    "completed": true,
+    "log": "D:\\NN\\work\\deimv2-l-896-e8-goal-v2-test1000.log",
+    "detail_images": 1000,
+    "deim_images": 1000,
+    "detail_median_ms": 39.91,
+    "detail_p95_ms": 41.64,
+    "deim_median_ms": 86.12,
+    "deim_p95_ms": 88.46,
+    "deim_peak_allocated_mib": 351
+  },
+  "archive": {
+    "path": "D:\\NN\\work\\candidates\\DEIM896E8-P2-52380\\results.zip",
+    "size_bytes": 2125465,
+    "sha256": "DBBFCFD7B97F16AD0E6B9BC440A8A1D23A51C1C082733FAD67B756D10FAF2C03",
+    "payload_sha256": "B8599A7A9E6B1355E9952B057D04272F91D155020029C12C03127C4FD56D91E5",
+    "members": 1000,
+    "unique_members": 1000,
+    "txt_members": 1000,
+    "root_layout": "flat TXT only",
+    "total_boxes": 99374,
+    "empty_files": 0,
+    "min_boxes_per_image": 50,
+    "max_boxes_per_image": 100,
+    "score_min": 0.00014297,
+    "score_max": 1.0,
+    "zip_crc_test_passed": true,
+    "competition_verify_archive_passed": true
+  },
+  "review_materials": {
+    "directory": "D:\\NN\\work\\review\\DEIM896E8-P2-52380",
+    "notebook_sha256": "24EF0FAAD9CF551E6257656F0158269751BF2117137245F0117E25DFAE1FE752",
+    "source_zip_sha256": "2F811CE203513D0E2501B1E9D619CF9503E5FEE4CB44443E534E942031907AB7",
+    "source_members": 290,
+    "source_crc_test_passed": true,
+    "checkpoint_manifest_verified": true
+  },
+  "formal_submission": {
+    "performed": true,
+    "new_version_created": true,
+    "version_name": "DEIM896E8-P2-52380",
+    "version_created_at": "2026-11-22 16:21:31",
+    "upload_performed": true,
+    "confirm_clicked": true,
+    "submitted_at": "2026-11-22 16:26",
+    "result_status": "提交成功",
+    "official_score": 0.542,
+    "personal_best": 0.542,
+    "official_rank": "5/33",
+    "submission_count_displayed": 24,
+    "result_verified_at": "2026-11-22 16:28",
+    "pre_submission_page_state": "2026-11-22 14:50 Edge: personal best 0.541, rank 5/32; leader 0.600, then 0.572, 0.567, 0.556",
+    "result_page_state": "2026-11-22 16:28 Edge: DEIM896E8-P2-52380 submitted successfully with 0.542; personal best 0.542, rank 5/33; leader 0.600",
+    "old_draft_backup": "main-26l-p2-51965-draft-backup.ipynb"
+  }
+}

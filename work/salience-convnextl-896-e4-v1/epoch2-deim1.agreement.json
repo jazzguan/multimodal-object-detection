@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "val": 0.5421545452143052,
+    "A": 0.545937154143492,
+    "B": 0.5428332601718758,
+    "coverage": "small@50=1160/1318 small@75=718/1318",
+    "small75": 718
+  },
+  "candidate": {
+    "val": 0.541693321519713,
+    "A": 0.5452589817514429,
+    "B": 0.5427084295673625,
+    "coverage": "small@50=1161/1318 small@75=714/1318",
+    "small75": 714
+  },
+  "matches_baseline_predictions": false,
+  "query": "work\\codetr-swint3x-896-e8-v1\\epoch8.val.json",
+  "roi": "work\\codetr-swint3x-896-e8-v1\\epoch8-roi.val.json",
+  "reference_manifest": "work\\candidates\\SALREL-AGREE-54215\\candidate-manifest.json",
+  "passed": false,
+  "deim_native": "work\\deimv2-l-small-person-relative896-e4-v1\\epoch1.native.val.json",
+  "small_supplement": "work\\salience-convnextl-896-e4-v1\\epoch2.val.json"
+}

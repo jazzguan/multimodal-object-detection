@@ -1,0 +1,17 @@
+.venv*/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.pkl
+*.npy
+*.zip
+.env*
+*.pem
+*.key
+data/
+work/external/
+work/ensemble_cache/
+work/**/run/
+work/runs/
+work/**/results/
