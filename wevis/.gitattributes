@@ -1,0 +1,10 @@
+*.py text eol=lf
+*.cpp text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.tsv text eol=lf
+*.json text eol=lf
+*.npy binary
+*.gz binary
+*.txt text eol=lf
+*.ini text eol=lf

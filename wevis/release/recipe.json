@@ -1,0 +1,95 @@
+{
+  "cp14": {
+    "weights": {
+      "sft_gray": 1.0,
+      "sft_pseudocolor": 0.5,
+      "sft_wevis4": 1.0,
+      "legacy_gray": 1.0,
+      "legacy_wevis4": 1.0,
+      "epochs6": 1.0,
+      "bidirectional": 0.5,
+      "wevis4_whole": 0.5,
+      "wevis2_whole": 0.5,
+      "gray_cp11_tiles": 1.5,
+      "wevis4_cp11_tiles": 1.0,
+      "wevis4_tiles": 2.0,
+      "wevis2_tiles": 1.5
+    },
+    "area": 0.005,
+    "eps": 0.005,
+    "protect": false,
+    "skip": true
+  },
+  "cp21b": {
+    "calibration": {
+      "source": [
+        0.0021334766642341465,
+        0.006320043689928127,
+        0.019799888837451263,
+        0.12049233226130604,
+        0.2170108694332426,
+        0.32705648273635923
+      ],
+      "target": [
+        0.025070170477884818,
+        0.05313446127356495,
+        0.20610621504085422,
+        0.4377974223444064,
+        0.5886184363557272,
+        0.8024600216679552
+      ]
+    },
+    "cross_alpha": 0.05,
+    "point": [
+      1.5,
+      0.5
+    ],
+    "prune": false,
+    "vlm_alpha": 0.2
+  },
+  "cp18a": {
+    "power": 1.4,
+    "cut": 0.05,
+    "weight": 0.5
+  },
+  "sha256": {
+    "sft_gray": "91bea01cacea8add8195a4f55241a0724e7b818341b419e65e50358bb036f6f9",
+    "sft_pseudocolor": "caf5186e49f38cb876119afbfd156f1ea73d770598dfbb9a2d80a609ed4c9d11",
+    "sft_wevis4": "cbbead76d5b396c75be270e1b8fd1026fea84d783f7b188a38c1a4d7d54cdb48",
+    "legacy_gray": "5e780a38d3b8364b1b4e1f3da78f48f8014b139139f0756f59910ec3bca037fd",
+    "legacy_wevis4": "2bc56176ce644c2c4f7a66caa6a943f9e2a1f16a26e0d9789dd5c6ffee216e42",
+    "epochs6": "b0a1fcee5616a4acd4041037403b4f296f734d39808c4f624806ed99399edb6a",
+    "bidirectional": "1018d2aaa0346a959f4b6165b02176547ae0204f1eff0e08f0172ada7afc691c",
+    "wevis4_whole": "d2ea1170fe02c268e432c2cd84efda358a9549ab5d2c429c5b3e0b3963d3ca25",
+    "wevis2_whole": "28413ae986d125c8afb08bade098dc578e2df96486e062fae777f2280951ed52",
+    "gray_cp11_tiles": "d850907c3c72d242c0de8b2713e2051db7ad2b44283f6057cb08a2241d994774",
+    "wevis4_cp11_tiles": "19ec9be3256a4bd3b3bfd82851304799782dd16554773144555515e087d78c4b",
+    "wevis4_tiles": "6cc974fb3f5126832d43686946d50c0a6cebe5aee177fe70685f36630b45b69b",
+    "wevis2_tiles": "af5e3c03a3c49e3449b772a503e480f053681893dac92b7938e78ec0e5c881cf",
+    "vlm_cp16a_4b_1920_highres": "d93aadfff108b45d1db48f6235984a0d464090b22286c62055a6497a0a8b0412",
+    "vlm_cp16a_4b_1920_mirror": "1a476fb465f827df7fa77002439b70cb051752ec9d24c3a6db9956d79148be82",
+    "teammate": "8b17976748c7811e05faaa96d5ac1097b5f0beb8e91668b335e14b60cec15037",
+    "highres": "bce6bc80a45ee6f5c8b8587607aaa4387837f6dbe72e670e349d69d62a03b9fa",
+    "mirror": "3b36632ae0ab765638f7c6e4fa341228782f6edbd4e79d37db87b8d0c7c2b19d",
+    "b_highres": "81e4e40f73bbc42959d5534681996f2d21414f6b51dcf7a69013d2580cdbd791",
+    "b_mirror": "a6d36a39f4b61f4ba05adf6b77db7cd3379e82286959974fd9d1251eee542ad5",
+    "b_reverse": "29114d456aa450fdcbb2a7c5f8ec9d6780e989abea6c1e875c30b3a6f9ad2ce4",
+    "cp18a": "e182fdf94d4b969889e2f5f85d54311c7038d46020bada03da51f66c8bdc826f"
+  },
+  "outputs": {
+    "44": {
+      "version": "cp20r-vlm-cp21a-area",
+      "online": 0.614,
+      "boxes": 11535,
+      "zip_sha256": "7a2e1e24eacb86553bf4c0287c43665edd2bb9c205365d65622ac43d55c0686a",
+      "txt_sha256": "5f663af13a0c00261f586001123b3ace19b28cad54e5be9d4b38c107c224f7af"
+    },
+    "47": {
+      "version": "cp20v-3way-cp21b-area",
+      "online": 0.617,
+      "boxes": 38923,
+      "zip_sha256": "4ef894bab7f34771cd553b5f9d3270ff2ed92f29ebc3cc202b50783652ff0f56",
+      "txt_sha256": "5622ef6d26bf696044aa996756d662f44ea872230cffa70747f648d116541b74"
+    }
+  }
+}

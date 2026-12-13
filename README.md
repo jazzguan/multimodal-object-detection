@@ -1,6 +1,10 @@
 # 多模态目标检测竞赛
 
-当前已确认官榜最佳 0.557。训练、推理、融合及提交材料详见 logs/score-history.md 与 logs/2026-11-21-冲分循环.md。
+官榜最佳 **0.617** 来自 #47 三路融合。纯 WeVis 方案 #44 为 **0.614**。按 [WeVis 复现说明](wevis/README.md) 可直接用 CPU 从已保存的模型预测重建两份提交包，无需下载数据集和权重。各版本分数及校验值见 [提交记录](wevis/reports/scores.tsv)。
+
+## 原检测器方案
+
+SALREL-AGREE-54215 官榜成绩为 0.557。下文和 [训练交接](TEAM_HANDOFF.md) 介绍这套检测器方案。训练、推理、融合及提交材料详见 logs/score-history.md 与 logs/2026-11-21-冲分循环.md。
 
 ## 队友接手
 
@@ -18,5 +22,5 @@
 
 ## 结果
 
-work/candidates/SALREL-AGREE-54215/candidate-manifest.json 保存当前最佳配置、权重路径、验证分和结果包哈希。
+work/candidates/SALREL-AGREE-54215/candidate-manifest.json 保存原检测器配置、权重路径、验证分和结果包哈希。
 验证使用固定 400 张图。Test1000 用于最终推理。详细实验记录保留失败实验，接手前请查看最新日志。

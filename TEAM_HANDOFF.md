@@ -1,6 +1,8 @@
 # 队友训练交接
 
-## 当前有效方案
+本文记录原检测器的训练与交接。重建官榜 0.617 的 #47 三路融合或 0.614 的 #44 纯 VLM，请先看 [WeVis 复现说明](wevis/README.md)。
+
+## 原检测器方案
 
 官榜 0.557，版本 SALREL-AGREE-54215。核心是原多模态集成 + Co-DETR Swin-T 第8轮 query/ROI + DEIM 小人框损失微调第1轮 + Salience ConvNeXt-L 第1轮小框增补。
 所有路径和精确参数见 candidate-manifest.json、对应验证报告和 work/review/SALREL-AGREE-54215/main.ipynb。
