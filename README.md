@@ -2,6 +2,8 @@
 
 官榜最佳 **0.617** 来自 #47 三路融合。纯 WeVis 方案 #44 为 **0.614**。按 [WeVis 复现说明](wevis/README.md) 可直接用 CPU 从已保存的模型预测重建两份提交包，无需下载数据集和权重。各版本分数及校验值见 [提交记录](wevis/reports/scores.tsv)。
 
+验证新模型增益时请看 [WeVis Fold 0 预测、划分与评估命令](wevis/fold0/README.md)。先确认训练清单与这 400 张验证图的场景隔离。
+
 ## 原检测器方案
 
 SALREL-AGREE-54215 官榜成绩为 0.557。下文和 [训练交接](TEAM_HANDOFF.md) 介绍这套检测器方案。训练、推理、融合及提交材料详见 logs/score-history.md 与 logs/2026-11-21-冲分循环.md。
