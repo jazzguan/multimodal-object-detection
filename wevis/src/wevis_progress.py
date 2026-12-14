@@ -43,6 +43,32 @@ def report(name):
         return
     cfg=read('config.json');cur=read('state.json')
     age=round(time.time()-(d/'state.json').stat().st_mtime)
+    if name.startswith('cp67-wevis'):
+        status={'train':'训练中','validate':'验证中','saved':'已保存','done':'已完成','stopped':'已早停'}[cur['phase']]
+        if age>180 and cur['phase'] not in ('done','stopped'):status='请检查训练进程'
+        print(f"CP67 | {status} | 第 {cur['epoch']}/{cfg['epochs']} 轮，第 {cur['update']}/{cur['total']} 步，四路合计每秒处理 {cur['ips']:.1f} 组，峰值显存 {cur['peak_mib']} MiB，{age} 秒前更新")
+        history=[read(f'metrics{i}.json') for i in range(1,cfg['epochs']+1) if (d/f'metrics{i}.json').is_file()]
+        if not history:
+            print('等待首轮 400 图验证。');return
+        print('最近完整轮次',history[-1]['epoch'],'| 各路 mAP / 最优轮次与 mAP / 前十框额外覆盖 @50、75、90、95（允许一框覆盖多个目标）')
+        for k in history[-1]['results']:
+            best=max(history,key=lambda row:row['results'][k]['map50_95']);m=history[-1]['results'][k]
+            print(f"{k:6} {m['map50_95']:.5f} / 第 {best['epoch']} 轮 {best['results'][k]['map50_95']:.5f} / {m['new_top10']}")
+        if status in ('训练中','验证中','已保存'):
+            avg=sum(h['seconds'] for h in history[-3:])/min(3,len(history))
+            print(f"按完整预算预计剩余 {max(0,(cfg['epochs']-len(history))*avg-(cur['seconds'] if len(history)<cur['epoch'] else 0))/60:.1f} 分钟")
+        e=history[-1]['epoch']
+        if (d/f'audit{e}.json').is_file():
+            result=read(f'audit{e}.json')
+            for key in ('two400','three53'):
+                z=result[key];extra=z['variants']['add']
+                print(f"{key} 四路合计额外覆盖 {z['any']}，补框后 mAP Δ {extra['delta']['ap']:+.6f}，一对一净变化 {extra['delta']['hits']}")
+        if (d/f'location{e}.json').is_file():
+            result=read(f'location{e}.json')
+            for key in ('two400','three53'):
+                z=result[key]['all']
+                print(f"{key} 四路修框 {z['result']['ap']:.6f}，相比 CP55 {z['delta']['ap']:+.6f}，相比无新模型对照 {z['increment']['ap']:+.6f}")
+        return
     if name.startswith('cp65-kd'):
         status={'training':'训练中','validating':'验证中','saved':'已保存','done':'已完成'}[cur['phase']]
         if age>180 and cur['phase']!='done':status='请检查训练进程'
@@ -139,6 +165,6 @@ def report(name):
 
 
 if __name__=='__main__':
-    names=['cp65-kd-f0-v1','cp64-dual-f0-v1','cp63-pair-f0-v1','cp52-native-f0-v1','cp52-native','cp51/wevis-h2-f0-v1','cp32-ground-v1','cp30-h2l-w1152-tri-f0-v3']
+    names=['cp67-wevis-f0-v1','cp65-kd-f0-v1','cp64-dual-f0-v1','cp63-pair-f0-v1','cp52-native-f0-v1','cp52-native','cp51/wevis-h2-f0-v1','cp32-ground-v1','cp30-h2l-w1152-tri-f0-v3']
     active=next((k for k in names if (ROOT/k/'state.json').exists() or (ROOT/k/'cache_state.json').exists()),None)
     p=argparse.ArgumentParser();p.add_argument('--name',default=active);report(p.parse_args().name)
