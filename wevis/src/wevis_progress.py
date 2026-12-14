@@ -43,6 +43,18 @@ def report(name):
         return
     cfg=read('config.json');cur=read('state.json')
     age=round(time.time()-(d/'state.json').stat().st_mtime)
+    if name.startswith('cp63-pair'):
+        phase={'train':'训练中','validate':'验证中','done':'已完成','early stop':'已早停','saved':'已保存'}.get(cur['phase'],cur['phase'])
+        print(f"{name} | {phase} | 第 {cur['epoch']}/{cfg['epochs']} 轮，{cur['batch']}/{cur['batches']} 批，{cur['ips']:.1f} 图/秒（每路），峰值显存 {cur['peak']} MiB，{age} 秒前更新")
+        if age>180 and cur['phase'] not in ('done','early stop'):print('请检查进程是否在运行')
+        history=[read(f'metrics{i}.json') for i in range(1,cfg['epochs']+1) if (d/f'metrics{i}.json').exists()]
+        if not history:print('还没有完整验证结果。');return
+        for key,label in [('conv','ConvNeXt-L'),('swin','Swin-T')]:
+            best=max(history,key=lambda r:r['results'][key]['map50_95']);m=history[-1]['results'][key]
+            two,three=[m['combined'][tag+'-cp55'] for tag in ('two400','three53')]
+            print(f"{label} 第 {history[-1]['epoch']} 轮：单模 {m['map50_95']:.5f}，AP75 {m['map75']:.5f}，最佳第 {best['epoch']} 轮 {best['results'][key]['map50_95']:.5f}")
+            print(f"  CP55 固定融合增量 400 图 {two['delta']:+.5f} / 三路 53 图 {three['delta']:+.5f}；400 图新增覆盖 @50/75/90/95 {two['extra']}")
+        return
     if 'example' in cur:
         step,seen,total=cur['step'],cur['example'],cur['total']
         speed=cur.get('ips') or seen/max(cur['seconds'],.001)
@@ -80,6 +92,6 @@ def report(name):
 
 
 if __name__=='__main__':
-    names=['cp52-native-f0-v1','cp52-native','cp51/wevis-h2-f0-v1','cp32-ground-v1','cp30-h2l-w1152-tri-f0-v3']
+    names=['cp63-pair-f0-v1','cp52-native-f0-v1','cp52-native','cp51/wevis-h2-f0-v1','cp32-ground-v1','cp30-h2l-w1152-tri-f0-v3']
     active=next((k for k in names if (ROOT/k/'state.json').exists() or (ROOT/k/'cache_state.json').exists()),None)
     p=argparse.ArgumentParser();p.add_argument('--name',default=active);report(p.parse_args().name)
