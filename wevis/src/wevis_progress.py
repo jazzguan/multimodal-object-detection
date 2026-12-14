@@ -5,6 +5,31 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]/'build/cp22'
 
 
+
+
+def validation(d,epoch):
+    folder=d/'decode'/f'e{epoch}'
+    load=lambda p:json.loads(p.read_text(encoding='utf8'))
+    decision=d/'decision.json'
+    if decision.is_file():
+        r=load(decision)
+        print('生成评估：',r['status'])
+    for k in ['probe-32-val-r-mass','val-r-mass','val-n-mass','val-f-mass']:
+        result=folder/(k+'.evaluation.json');progress=folder/(k+'.json')
+        if result.is_file():
+            v=load(result);m=v['mass'];b=v['prior']
+            print(f"{k} | {m['images']} 图，单视图 mAP {m['map50_95']:.5f}，原组合 {b['map50_95']:.5f}，新增覆盖@50/75/90 {m['gain']}")
+        elif progress.is_file():
+            print(f"正在解码 {k}：{len(load(progress)['records'])}/{32 if k.startswith('probe') else 400} 图")
+    for name in ['r','rnf']:
+        file=folder/('cp62-'+name+'.json')
+        if not file.is_file():continue
+        m=load(file)['controls']
+        for tag in ('two400-cp55','three53-cp55'):
+            if tag not in m:continue
+            pack=m[tag];a=pack['joint']
+            print(f"本地 {name} {tag}：{pack['base']['ap']:.5f} → {a['ap']:.5f}，增量 {a['delta']['ap']:+.5f}，共同 8 类 {a['delta']['common']:+.5f}")
+
 def report(name):
     d=ROOT/name
     read=lambda s:json.loads((d/s).read_text(encoding='utf8'))
@@ -30,6 +55,7 @@ def report(name):
         print(f"训练损失 {cur.get('language',cur.get('loss')):.4f}，坐标损失 {cur['coord']:.4f}，梯度范数 {cur['grad']:.4f}（非检测分数）")
         if not done and age<=180 and seen>=80:print(f"按本轮平均速度估计，剩余训练约 {remain/60:.0f} 分钟，未含验证")
         if last:print('已保存权重：',', '.join(f'e{j}.pt' for j in last))
+        if done and name.startswith('cp52-'):validation(d,cfg['epochs'])
         for j in last:
             if (d/f'loss{j}.json').is_file():
                 loss=read(f'loss{j}.json')
