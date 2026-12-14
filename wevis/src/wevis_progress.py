@@ -43,6 +43,33 @@ def report(name):
         return
     cfg=read('config.json');cur=read('state.json')
     age=round(time.time()-(d/'state.json').stat().st_mtime)
+    if name.startswith('cp64-dual'):
+        phase=cur['phase'];status={'training':'训练中','validating':'验证中','saved':'已保存','done':'已完成','stopped':'已早停'}[phase]
+        if age>180 and phase not in ('stopped','done'):status='状态更新超时，请检查进程'
+        print(f"{name} | {status} | 状态更新于 {age} 秒前")
+        print(f"第 {cur['epoch']}/{cfg['epochs']} 轮，第 {cur['update']}/{cur['total']} 步，{cur['ips']:.2f} 图/秒，峰值显存 {cur['peak_mib']} MiB")
+        if cur.get('reason'):print('早停原因：',cur['reason'])
+        vals=[read(f'metrics{i}.json') for i in range(1,cfg['epochs']+1) if (d/f'metrics{i}.json').is_file()]
+        if not vals:print('暂无完整验证结果。');return
+        if vals and phase in ('training','validating','saved') and age<=180:
+            typical=sum(v['time'] for v in vals)/len(vals)
+            left=(cfg['epochs']-len(vals))*typical
+            if cur['epoch']>len(vals):left-=cur['seconds']+(age if phase=='validating' else 0)
+            print(f"按已完成轮次均值 {typical:.0f} 秒估算，跑满还需约 {max(0,left)/60:.0f} 分钟；触发早停会提前结束。")
+        recent=vals[-1];best=max(vals,key=lambda v:v['map50_95'])
+        print(f"第 {recent['epoch']} 轮：单模 {recent['map50_95']:.5f}，AP50 {recent['map50']:.5f}，AP75 {recent['map75']:.5f}；最佳第 {best['epoch']} 轮 {best['map50_95']:.5f}")
+        for key in ('two400-cp55','three53-cp55'):
+            v=recent['combined'][key]
+            print(f"{key} 固定融合 {v['ap']:.5f}，增量 {v['delta']:+.5f}，共同 8 类 {v['common']:+.5f}，净覆盖 @50/75/90/95 {v['net']}")
+        check=next((v for v in reversed(vals) if 'sensor_delta' in v),None)
+        if check:print(f"第 {check['epoch']} 轮移除传感器支路后 {check['rgb_only']:.5f}，开启支路的变化 {check['sensor_delta']:+.5f}")
+        if (d/'paired.json').exists():
+            paired=read('paired.json')['epochs']
+            if paired:
+                ep=max(paired,key=int);row=paired[ep]
+                print(f"第 {ep} 轮，在 #47 上用新模型替换单视图 H2 的增量：400 图 {row['two400']['vs_h2']['ap']:+.5f}，53 图 {row['three53']['vs_h2']['ap']:+.5f}")
+                print(f"加入 CP55 后一一匹配净变化 @50/75/90/95：400 图 {row['two400']['vs_cp55']['hits']}，53 图 {row['three53']['vs_cp55']['hits']}")
+        return
     if name.startswith('cp63-pair'):
         phase={'train':'训练中','validate':'验证中','done':'已完成','early stop':'已早停','saved':'已保存'}.get(cur['phase'],cur['phase'])
         print(f"{name} | {phase} | 第 {cur['epoch']}/{cfg['epochs']} 轮，{cur['batch']}/{cur['batches']} 批，{cur['ips']:.1f} 图/秒（每路），峰值显存 {cur['peak']} MiB，{age} 秒前更新")
@@ -92,6 +119,6 @@ def report(name):
 
 
 if __name__=='__main__':
-    names=['cp63-pair-f0-v1','cp52-native-f0-v1','cp52-native','cp51/wevis-h2-f0-v1','cp32-ground-v1','cp30-h2l-w1152-tri-f0-v3']
+    names=['cp64-dual-f0-v1','cp63-pair-f0-v1','cp52-native-f0-v1','cp52-native','cp51/wevis-h2-f0-v1','cp32-ground-v1','cp30-h2l-w1152-tri-f0-v3']
     active=next((k for k in names if (ROOT/k/'state.json').exists() or (ROOT/k/'cache_state.json').exists()),None)
     p=argparse.ArgumentParser();p.add_argument('--name',default=active);report(p.parse_args().name)
