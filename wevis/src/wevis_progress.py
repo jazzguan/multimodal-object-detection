@@ -43,6 +43,26 @@ def report(name):
         return
     cfg=read('config.json');cur=read('state.json')
     age=round(time.time()-(d/'state.json').stat().st_mtime)
+    if name.startswith('cp65-kd'):
+        status={'training':'训练中','validating':'验证中','saved':'已保存','done':'已完成'}[cur['phase']]
+        if age>180 and cur['phase']!='done':status='请检查训练进程'
+        print(f"{name} | {status} | 第 {cur['epoch']}/{cfg['epochs']} 轮，第 {cur['update']}/{cur['total']} 步，{cur['ips']:.2f} 图/秒，峰值显存 {cur['peak_mib']} MiB，{age} 秒前更新")
+        print(f"本轮已采纳教师目标 {cur['valid']}，其中位置更准并参与框蒸馏 {cur['better']}，平均蒸馏损失 {cur['kd']:.5f}")
+        base=read('baseline.json')
+        print(f"原 H2 单模 {base['map50_95']:.5f}；原 H2 加入 CP55 后，两路 {base['combined']['two400-cp55']['ap']:.5f}，三路 {base['combined']['three53-cp55']['ap']:.5f}")
+        history=[read(f'metrics{i}.json') for i in range(1,cfg['epochs']+1) if (d/f'metrics{i}.json').is_file()]
+        if not history:print('尚无完整验证结果。')
+        for item in history:
+            a,b=[item['results'][k] for k in ('control','student')];delta=item['delta']
+            print(f"第 {item['epoch']} 轮 普通微调 {a['map50_95']:.5f}，蒸馏 {b['map50_95']:.5f}，差 {delta['map50_95']:+.5f}")
+            for tag in ['two400','three53']:
+                key=tag+'-cp55';v=b['combined'][key];h=base['combined'][key]
+                print(f"  {tag} 加入 CP55：{v['ap']:.5f}，相比普通微调 {delta[tag]['ap']:+.5f}，相比原 H2 {v['ap']-h['ap']:+.5f}，共同八类相比原 H2 {v['common']-h['common']:+.5f}")
+        if status in ('训练中','验证中'):
+            seconds=sum(r['time'] for r in history)/len(history) if history else cur['total']*cfg['batch']/cur['ips']+20
+            left=(cfg['epochs']-len(history))*seconds-(cur['seconds'] if len(history)<cur['epoch'] else 0)
+            print(f"预计还需 {max(0,left)/60:.1f} 分钟。")
+        return
     if name.startswith('cp64-dual'):
         phase=cur['phase'];status={'training':'训练中','validating':'验证中','saved':'已保存','done':'已完成','stopped':'已早停'}[phase]
         if age>180 and phase not in ('stopped','done'):status='状态更新超时，请检查进程'
@@ -119,6 +139,6 @@ def report(name):
 
 
 if __name__=='__main__':
-    names=['cp64-dual-f0-v1','cp63-pair-f0-v1','cp52-native-f0-v1','cp52-native','cp51/wevis-h2-f0-v1','cp32-ground-v1','cp30-h2l-w1152-tri-f0-v3']
+    names=['cp65-kd-f0-v1','cp64-dual-f0-v1','cp63-pair-f0-v1','cp52-native-f0-v1','cp52-native','cp51/wevis-h2-f0-v1','cp32-ground-v1','cp30-h2l-w1152-tri-f0-v3']
     active=next((k for k in names if (ROOT/k/'state.json').exists() or (ROOT/k/'cache_state.json').exists()),None)
     p=argparse.ArgumentParser();p.add_argument('--name',default=active);report(p.parse_args().name)
