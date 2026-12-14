@@ -1,0 +1,3 @@
+tokenizer.json -diff linguist-generated=true
+*.hashes.json linguist-generated=true
+chat_template.jinja text eol=lf

@@ -1,0 +1,44 @@
+{
+  "base": "tencent/WeVisOne-VL-4B",
+  "revision": "6b44a45873b4bbc7dca383922504430dc60eca23",
+  "training_environment": {
+    "torch": "2.13.0+cu132",
+    "transformers": "5.16.1",
+    "safetensors": "0.8.0",
+    "vllm": "0.28.0"
+  },
+  "channels": [
+    "visible",
+    "infrared",
+    "depth"
+  ],
+  "edge": 1920,
+  "sensor_edge": 896,
+  "views": [
+    "highres",
+    "mirror",
+    "reverse"
+  ],
+  "pseudocolor": true,
+  "temperature": 0,
+  "seed": 42,
+  "enable_thinking": false,
+  "top_logprobs": 20,
+  "attempts": [
+    [
+      1280,
+      1.08
+    ],
+    [
+      2048,
+      1.18
+    ]
+  ],
+  "stop": [
+    "<|im_end|>",
+    "<|endoftext|>"
+  ],
+  "view_iou": 0.55,
+  "score": "ranking_scores * posterior.box_presence",
+  "format": "class_id, cx, cy, width, height, confidence (normalized)"
+}

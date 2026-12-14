@@ -1,5 +1,7 @@
 # WeVis 多模态检测与融合
 
+**CP21b 微调权重**　[下载 Fold 0 和全量权重](https://github.com/jazzguan/multimodal-object-detection/releases/tag/cp21b-epoch6) · [模型加载和三视图推理](cp21b/README.md)。评估预留的 400 张图时请使用 Fold 0 版。
+
 要验证新检测器的增益，请先下载 [Fold 0 验证预测与图名](fold0/README.md)，按 400 张两路基线划分训练集。该目录包含已校准的 CP21b 融合预测和 CP18a Fold 0 预测。
 
 ## 用 CPU 重建两份提交

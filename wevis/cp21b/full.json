@@ -1,0 +1,32 @@
+{
+  "base": "tencent/WeVisOne-VL-4B",
+  "data": "runs/cp21b/full-data",
+  "all_train": true,
+  "output": "runs/cp21b/full/training",
+  "rank": 16,
+  "lr": 0.0001,
+  "epochs": 6,
+  "accumulate": 4,
+  "edge": 1920,
+  "sensor_edge": 896,
+  "augment": [
+    "flip"
+  ],
+  "oversample": false,
+  "pseudocolor": true,
+  "scope": "lora",
+  "audit": null,
+  "noise_policy": "all",
+  "smoke": false,
+  "resume_epochs": true,
+  "mlp": false,
+  "cosine": true,
+  "bidirectional_order": true,
+  "coord_loss_weight": true,
+  "dynamic_query": false,
+  "train_edges": null,
+  "tile_prob": 0.0,
+  "tile_overlap": 0.25,
+  "tile_min_vis": 0.6,
+  "packed": false
+}

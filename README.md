@@ -1,5 +1,7 @@
 # 多模态目标检测竞赛
 
+**CP21b 微调权重**　[下载 Fold 0 和全量权重](https://github.com/jazzguan/multimodal-object-detection/releases/tag/cp21b-epoch6) · [模型加载和三视图推理](wevis/cp21b/README.md)。评估预留的 400 张图时请使用 Fold 0 版。
+
 官榜最佳 **0.617** 来自 #47 三路融合。纯 WeVis 方案 #44 为 **0.614**。按 [WeVis 复现说明](wevis/README.md) 可直接用 CPU 从已保存的模型预测重建两份提交包，无需下载数据集和权重。各版本分数及校验值见 [提交记录](wevis/reports/scores.tsv)。
 
 验证新模型增益时请看 [WeVis Fold 0 预测、划分与评估命令](wevis/fold0/README.md)。先确认训练清单与这 400 张验证图的场景隔离。
