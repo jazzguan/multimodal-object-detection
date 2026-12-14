@@ -5,14 +5,15 @@ from package_cp25 import NAME,RANK_PATH,load_json
 from review_cp24 import cell
 
 
-def build_review(name,extra,method,program,extra_run):
+def build_review(name,extra,method,program,extra_run,*,include_ranker=True):
     folder=BUILD/name; manifest=load_json(folder/'manifest.json')
     out=ROOT/'work/review'/name; out.mkdir(parents=True,exist_ok=True)
     assert sha(folder/'results.zip')==manifest['result_sha']
     paths=[f for d in ['src','fold0','release','splits'] for f in (WV/d).glob('*') if f.is_file() and f.suffix in ('.json','.py','.cpp','.sh','.gz','.md','.txt','.npy')]
     paths.extend([WV/'README.md',WV/'requirements-replay.txt'])
     files={f.relative_to(ROOT).as_posix():f for f in paths}
-    files.update({'wevis/cp24/'+n:RANK_PATH/n for n in ['ranker.json','evidence.npz','RUN.md']})
+    if include_ranker:
+        files.update({'wevis/cp24/'+n:RANK_PATH/n for n in ['ranker.json','evidence.npz','RUN.md']})
     files.update(extra)
     pkg=out/(name+'-source.zip')
     with ZipFile(pkg,'w') as z:

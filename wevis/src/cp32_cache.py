@@ -43,6 +43,7 @@ def submit_one(n,values,where):
 
 def cache(a):
     torch.set_num_threads(3)
+    if a.device=='cuda' and a.memory:torch.cuda.set_per_process_memory_fraction(a.memory)
     conf=cfg(a.edge,a.sensor,not a.gray);folder=cachepath(conf)
     manifest=folder/'config.json'
     if manifest.exists():assert json.loads(manifest.read_text())==conf
@@ -81,4 +82,5 @@ if __name__=='__main__':
     p.add_argument('--split',nargs='+',choices=['fit','val','test'],default=['fit','val'])
     p.add_argument('--flip',type=int,nargs='+',choices=[0,1],default=[0]);p.add_argument('--limit',type=int)
     p.add_argument('--gray',action='store_true');p.add_argument('--device',choices=['cpu','cuda'],default='cuda')
+    p.add_argument('--memory',type=float)
     cache(p.parse_args())

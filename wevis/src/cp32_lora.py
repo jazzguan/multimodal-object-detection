@@ -48,6 +48,10 @@ class Grounder(nn.Module):
         for layer in lm.layers[first:]:
             for key in ('q_proj','k_proj','v_proj','o_proj'):
                 setattr(layer.self_attn,key,LowRank(getattr(layer.self_attn,key),rank))
+        self.attention='sdpa'
+        if str(device).startswith('cuda'):
+            from cp32_attention import enable
+            self.attention=enable(lm)
         if checkpoint:lm.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant':False})
         lm.to(device);del original
         self.base_trainables=[p for p in self.parameters() if p.requires_grad]

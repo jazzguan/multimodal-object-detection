@@ -11,6 +11,7 @@ def create(name):
     fields=['manifest.json','detector.json.gz','decision.json']
     if 'edges' in obj:fields.append('edges.npz')
     extra={'wevis/cp36/'+s:folder/s for s in fields}
+    extra['competition.py']=ROOT/'competition.py'
     for f in ['manifest.json','detector.json.gz','edges.npz']:
         if f in fields and f!='manifest.json':assert sha(folder/f)==obj['edges' if f=='edges.npz' else 'detector']
     h=obj['detector_config'];v=obj['view_config'];settings=obj['settings'];mix=obj['mix']

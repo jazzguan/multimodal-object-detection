@@ -57,9 +57,13 @@ def load_model():
 
 
 def prompt(proc,order=None):
-    order=range(12) if order is None else order
+    order=tuple(range(12) if order is None else order)
+    if not hasattr(proc,'_competition_prompts'):proc._competition_prompts={}
+    if order in proc._competition_prompts:return proc._competition_prompts[order]
     message=[{'type':'image'} for _ in MODES]+[{'type':'text','text':prompt_for([CLASS_NAMES[c] for c in order])}]
-    return proc.apply_chat_template([{'role':'user','content':message}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
+    prefix=proc.apply_chat_template([{'role':'user','content':message}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
+    proc._competition_prompts[order]=prefix
+    return prefix
 
 
 def prepare(proc,image,**kw):

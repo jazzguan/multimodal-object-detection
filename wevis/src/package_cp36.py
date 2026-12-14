@@ -108,7 +108,11 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('stage',choices=['decision','edges','package'])
     p.add_argument('--output');p.add_argument('--name');p.add_argument('--key');p.add_argument('--weight',type=float,default=.85)
     p.add_argument('--method',choices=list(CASES),default='wbf');p.add_argument('--batch',type=int,default=40)
+    p.add_argument('--memory',type=float,help='Fraction of total memory allowed for simultaneous edge inference')
     a=p.parse_args()
+    if a.memory:
+        import torch
+        torch.cuda.set_per_process_memory_fraction(a.memory)
     if a.stage=='decision':decision(a)
     elif a.stage=='edges':print(edge_cache(a.batch))
     else:package(a.output)

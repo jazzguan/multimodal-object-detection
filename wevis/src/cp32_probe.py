@@ -5,7 +5,7 @@ At each coordinate, keep the decoder's probability near the proposed place,
 its preferred subpixel displacement conditional on that region, and ambiguity.
 """
 from __future__ import annotations
-import argparse,json,time,re
+import argparse,json,time
 from pathlib import Path
 import numpy as np
 from cp32_lora import Grounder,processor,fetch,torch,cachepath,cfg,COORD,F
@@ -25,7 +25,7 @@ def serialize(rows,flip=False,reverse=False,cut=.055,limit=50):
     for c in order:
         body=[]
         for v,j in sorted(groups[c]):
-            keys.append(j);targets.append(v);body.append(''.join(f'<{z}>' for z in v))
+            keys.append(j);targets.append(list(v));body.append(''.join(f'<{z}>' for z in v))
         answers.append(f"<ref>{CLASS_NAMES[c]}</ref><box>{','.join(body) or 'none'}</box>")
     return ', '.join(answers)+'<|im_end|>',order,keys,targets
 
@@ -54,10 +54,12 @@ def probe(net,features,rows,flip=False,reverse=False,cut=.055):
 
 def run(a):
     torch.set_num_threads(3);root=BUILD/a.name;model_path=root/(a.checkpoint+'.pt')
+    if a.memory:torch.cuda.set_per_process_memory_fraction(a.memory)
     ck=torch.load(model_path,map_location='cpu',weights_only=True);conf=ck['config']
     assert conf['model']==SHA and conf['split']==sha(SPLIT) and not conf['smoke']
     proc=processor();net=Grounder(proc,conf['rank'],checkpoint=False,first=conf['first'])
     net.restore(ck['adapters']);net.eval()
+    assert sha(ROOT/'work/external/wevis-one-2b/model.safetensors')==SHA
     folder=cachepath(cfg(conf['edge'],conf['sensor'],not conf['gray']))
     for tag in a.tags:
         test=tag=='test'
@@ -90,4 +92,4 @@ def run(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--name',required=True);p.add_argument('--checkpoint',required=True)
     p.add_argument('--tags',nargs='+',choices=['two400','three53','test'],default=['two400','three53']);p.add_argument('--limit',type=int)
-    p.add_argument('--cut',type=float,default=.055);p.add_argument('--views',nargs='+',choices=['n','f','r','fr'],default=['n','r']);run(p.parse_args())
+    p.add_argument('--memory',type=float);p.add_argument('--cut',type=float,default=.055);p.add_argument('--views',nargs='+',choices=['n','f','r','fr'],default=['n','r']);run(p.parse_args())
